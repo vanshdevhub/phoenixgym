@@ -391,7 +391,7 @@ function Home() {
       {/* =========================================================
           GALLERY
       ========================================================== */}
-      <section className="bg-black text-white py-20 sm:py-24">
+      <section className="bg-zinc-950 text-white py-20 sm:py-24">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12">
           <Reveal>
             <SectionHeading
