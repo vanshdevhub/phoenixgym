@@ -196,7 +196,7 @@ function ContactForm({ selectedPlan = "", selectedProgram = "" }) {
           className="group w-full bg-orange-500 px-6 py-4 font-bold uppercase tracking-[0.08em] text-white transition-all duration-300 hover:-translate-y-1 hover:bg-orange-600"
         >
           <span className="inline-flex items-center gap-3">
-            Send Enquiry
+            Demo Only
 
             <span className="transition-transform duration-300 group-hover:translate-x-1">
               →
