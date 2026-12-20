@@ -1,3 +1,6 @@
+import SampleTag from "./SampleTag";
+import { gymDetails, placeholders } from "../data/gymDetails";
+
 function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -57,15 +60,23 @@ function Footer() {
               consistent, and become the best version of themselves.
             </p>
 
-            <a
-              href="https://www.instagram.com/phoenixgymrohini/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-3 text-sm font-semibold text-gray-300 transition-colors hover:text-orange-500"
-            >
-              <span className="text-lg">◎</span>
-              @phoenixgymrohini
-            </a>
+            {gymDetails.instagramUrl ? (
+              <a
+                href={gymDetails.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-3 text-sm font-semibold text-gray-300 transition-colors hover:text-orange-500"
+              >
+                <span className="text-lg">◎</span>
+                {gymDetails.instagramHandle}
+              </a>
+            ) : (
+              <p className="mt-6 inline-flex items-center gap-3 text-sm font-semibold text-gray-300">
+                <span className="text-lg">◎</span>
+                {placeholders.instagram}
+                <SampleTag />
+              </p>
+            )}
 
           </div>
 
@@ -129,9 +140,8 @@ function Footer() {
                 </p>
 
                 <p className="mt-1 text-sm leading-6 text-gray-400">
-                  123 Fitness Street,
-                  <br />
-                  Rohini, Delhi
+                  {gymDetails.address ?? placeholders.address}
+                  {!gymDetails.address && <SampleTag />}
                 </p>
               </div>
 
@@ -140,12 +150,19 @@ function Footer() {
                   Phone
                 </p>
 
-                <a
-                  href="tel:+919876543210"
-                  className="mt-1 inline-block text-sm text-gray-400 transition-colors hover:text-orange-500"
-                >
-                  +91 98765 43210
-                </a>
+                {gymDetails.phone ? (
+                  <a
+                    href={`tel:${gymDetails.phone.replace(/\s/g, "")}`}
+                    className="mt-1 inline-block text-sm text-gray-400 transition-colors hover:text-orange-500"
+                  >
+                    {gymDetails.phone}
+                  </a>
+                ) : (
+                  <p className="mt-1 text-sm text-gray-400">
+                    {placeholders.phone}
+                    <SampleTag />
+                  </p>
+                )}
               </div>
 
               <div>
@@ -154,9 +171,18 @@ function Footer() {
                 </p>
 
                 <p className="mt-1 text-sm leading-6 text-gray-400">
-                  Monday – Sunday
-                  <br />
-                  6:00 AM – 10:00 PM
+                  {gymDetails.hours ? (
+                    <>
+                      {gymDetails.hours.days}
+                      <br />
+                      {gymDetails.hours.time}
+                    </>
+                  ) : (
+                    <>
+                      {placeholders.hoursDays}
+                      <SampleTag />
+                    </>
+                  )}
                 </p>
               </div>
 
@@ -169,20 +195,8 @@ function Footer() {
         <div className="mt-14 flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-t border-white/10 pt-6">
 
           <p className="text-xs text-gray-600">
-            © {currentYear} Phoenix Gym. All rights reserved.
+            © {currentYear} VAGO WEB. Website concept for Phoenix Gym.
           </p>
-
-          <div className="flex flex-wrap gap-5 text-xs text-gray-600">
-
-            <span className="text-xs text-gray-600">
-  Privacy Policy
-</span>
-
-<span className="text-xs text-gray-600">
-  Terms & Conditions
-</span>
-
-          </div>
 
         </div>
 

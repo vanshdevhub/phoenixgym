@@ -6,8 +6,10 @@ import GalleryCard from "../components/GalleryCard";
 import ContactForm from "../components/ContactForm";
 import SectionHeading from "../components/SectionHeading";
 import Reveal from "../components/Reveal";
+import SampleTag from "../components/SampleTag";
 import {
   gymDetails,
+  placeholders,
   coaches,
   plans,
   photosAreReal,
@@ -527,18 +529,21 @@ function Home() {
                     </p>
 
                     <p className="mt-2 text-gray-300">
-                      123 Fitness Street, Rohini, Delhi
+                      {gymDetails.address ?? placeholders.address}
+                      {!gymDetails.address && <SampleTag />}
                     </p>
 
-                    <a
-                      href="https://www.google.com/maps/search/?api=1&query=Phoenix+Gym+Rohini+Delhi"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 mt-3 text-sm font-semibold text-orange-500 hover:text-orange-400 transition-colors"
-                    >
-                      Get Directions
-                      <span>↗</span>
-                    </a>
+                    {gymDetails.mapsUrl && (
+                      <a
+                        href={gymDetails.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 mt-3 text-sm font-semibold text-orange-500 hover:text-orange-400 transition-colors"
+                      >
+                        Get Directions
+                        <span>↗</span>
+                      </a>
+                    )}
                   </div>
 
                   {/* Phone */}
@@ -547,12 +552,19 @@ function Home() {
                       Phone
                     </p>
 
-                    <a
-                      href="tel:+919876543210"
-                      className="inline-block mt-2 text-gray-300 hover:text-orange-500 transition-colors"
-                    >
-                      +91 98765 43210
-                    </a>
+                    {gymDetails.phone ? (
+                      <a
+                        href={`tel:${gymDetails.phone.replace(/\s/g, "")}`}
+                        className="inline-block mt-2 text-gray-300 hover:text-orange-500 transition-colors"
+                      >
+                        {gymDetails.phone}
+                      </a>
+                    ) : (
+                      <p className="mt-2 text-gray-300">
+                        {placeholders.phone}
+                        <SampleTag />
+                      </p>
+                    )}
                   </div>
 
                   {/* Instagram */}
@@ -561,15 +573,23 @@ function Home() {
                       Instagram
                     </p>
 
-                    <a
-                      href="https://www.instagram.com/phoenixgymrohini/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 mt-2 text-gray-300 hover:text-orange-500 transition-colors"
-                    >
-                      <span className="text-lg">◎</span>
-                      @phoenixgymrohini
-                    </a>
+                    {gymDetails.instagramUrl ? (
+                      <a
+                        href={gymDetails.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 mt-2 text-gray-300 hover:text-orange-500 transition-colors"
+                      >
+                        <span className="text-lg">◎</span>
+                        {gymDetails.instagramHandle}
+                      </a>
+                    ) : (
+                      <p className="inline-flex items-center gap-2 mt-2 text-gray-300">
+                        <span className="text-lg">◎</span>
+                        {placeholders.instagram}
+                        <SampleTag />
+                      </p>
+                    )}
                   </div>
 
                   {/* Opening Hours */}
@@ -579,42 +599,53 @@ function Home() {
                     </p>
 
                     <p className="mt-2 text-gray-300">
-                      Monday – Sunday
+                      {gymDetails.hours?.days ?? placeholders.hoursDays}
+                      {!gymDetails.hours && <SampleTag />}
                     </p>
 
-                    <p className="text-gray-500 mt-1">
-                      6:00 AM – 10:00 PM
-                    </p>
+                    {gymDetails.hours?.time && (
+                      <p className="text-gray-500 mt-1">
+                        {gymDetails.hours.time}
+                      </p>
+                    )}
                   </div>
                 </div>
 
-                {/* Quick Actions */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-10">
-                  <a
-                    href="tel:+919876543210"
-                    className="flex items-center justify-center border border-white/10 px-4 py-4 text-xs font-bold uppercase tracking-wide text-gray-300 hover:border-orange-500 hover:text-orange-500 transition-all duration-300"
-                  >
-                    Call Gym
-                  </a>
+                {/* Quick Actions (shown only for confirmed details) */}
+                {(gymDetails.phone || gymDetails.instagramUrl || gymDetails.mapsUrl) && (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-10">
+                    {gymDetails.phone && (
+                      <a
+                        href={`tel:${gymDetails.phone.replace(/\s/g, "")}`}
+                        className="flex items-center justify-center border border-white/10 px-4 py-4 text-xs font-bold uppercase tracking-wide text-gray-300 hover:border-orange-500 hover:text-orange-500 transition-all duration-300"
+                      >
+                        Call Gym
+                      </a>
+                    )}
 
-                  <a
-                    href="https://www.instagram.com/phoenixgymrohini/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center border border-white/10 px-4 py-4 text-xs font-bold uppercase tracking-wide text-gray-300 hover:border-orange-500 hover:text-orange-500 transition-all duration-300"
-                  >
-                    Instagram
-                  </a>
+                    {gymDetails.instagramUrl && (
+                      <a
+                        href={gymDetails.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center border border-white/10 px-4 py-4 text-xs font-bold uppercase tracking-wide text-gray-300 hover:border-orange-500 hover:text-orange-500 transition-all duration-300"
+                      >
+                        Instagram
+                      </a>
+                    )}
 
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&query=Phoenix+Gym+Rohini+Delhi"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center bg-orange-500 px-4 py-4 text-xs font-bold uppercase tracking-wide text-white hover:bg-orange-600 transition-all duration-300"
-                  >
-                    Directions
-                  </a>
-                </div>
+                    {gymDetails.mapsUrl && (
+                      <a
+                        href={gymDetails.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center bg-orange-500 px-4 py-4 text-xs font-bold uppercase tracking-wide text-white hover:bg-orange-600 transition-all duration-300"
+                      >
+                        Directions
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Contact Form */}
