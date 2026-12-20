@@ -41,7 +41,7 @@ function Home() {
       ========================================================== */}
       <section
         id="home"
-        className="relative min-h-[calc(100svh-80px)] overflow-hidden bg-black"
+        className="relative min-h-[calc(100svh-112px)] overflow-hidden bg-black"
       >
         {/* Background */}
         <div
@@ -59,7 +59,7 @@ function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black" />
 
         {/* Content */}
-        <div className="relative z-10 min-h-[calc(100svh-80px)] flex items-center">
+        <div className="relative z-10 min-h-[calc(100svh-112px)] flex items-center">
           <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 md:px-10 lg:px-12 py-16 sm:py-20">
             <Reveal>
               <div className="max-w-4xl">
