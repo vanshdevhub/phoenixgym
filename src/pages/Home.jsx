@@ -2,11 +2,16 @@ import { useState } from "react";
 import MembershipCard from "../components/MembershipCard";
 import TrainerCard from "../components/TrainerCard";
 import ProgramCard from "../components/ProgramCard";
-import TestimonialCard from "../components/TestimonialCard";
 import GalleryCard from "../components/GalleryCard";
 import ContactForm from "../components/ContactForm";
 import SectionHeading from "../components/SectionHeading";
 import Reveal from "../components/Reveal";
+import {
+  gymDetails,
+  coaches,
+  plans,
+  photosAreReal,
+} from "../data/gymDetails";
 
 function Home() {
   const [selectedPlan, setSelectedPlan] = useState("");
@@ -280,55 +285,29 @@ function Home() {
       </section>
 
       {/* =========================================================
-          STATS
+          STATS (shown only with figures confirmed by the gym)
       ========================================================== */}
-      <section className="bg-orange-500 text-black py-14 sm:py-16">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12">
-          <Reveal>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 text-center">
-              <div>
-                <p className="text-3xl sm:text-4xl md:text-5xl font-black">
-                  1,000+
-                </p>
+      {gymDetails.stats && (
+        <section className="bg-orange-500 text-black py-14 sm:py-16">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12">
+            <Reveal>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 text-center">
+                {gymDetails.stats.map((stat) => (
+                  <div key={stat.label}>
+                    <p className="text-3xl sm:text-4xl md:text-5xl font-black">
+                      {stat.value}
+                    </p>
 
-                <p className="mt-2 uppercase text-xs sm:text-sm font-bold tracking-wide">
-                  Members
-                </p>
+                    <p className="mt-2 uppercase text-xs sm:text-sm font-bold tracking-wide">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
               </div>
-
-              <div>
-                <p className="text-3xl sm:text-4xl md:text-5xl font-black">
-                  10+
-                </p>
-
-                <p className="mt-2 uppercase text-xs sm:text-sm font-bold tracking-wide">
-                  Expert Trainers
-                </p>
-              </div>
-
-              <div>
-                <p className="text-3xl sm:text-4xl md:text-5xl font-black">
-                  5+
-                </p>
-
-                <p className="mt-2 uppercase text-xs sm:text-sm font-bold tracking-wide">
-                  Years Experience
-                </p>
-              </div>
-
-              <div>
-                <p className="text-3xl sm:text-4xl md:text-5xl font-black">
-                  24/7
-                </p>
-
-                <p className="mt-2 uppercase text-xs sm:text-sm font-bold tracking-wide">
-                  Motivation
-                </p>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* =========================================================
           TRAINERS
@@ -340,7 +319,7 @@ function Home() {
         <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12">
           <Reveal>
             <SectionHeading
-              eyebrow="Meet The Team"
+              eyebrow={coaches.some((coach) => coach.isSample) ? "Sample Team" : "Meet The Team"}
               title={
                 <>
                   Coaches Who
@@ -353,32 +332,16 @@ function Home() {
           </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-            <Reveal>
-              <TrainerCard
-                image="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=85"
-                role="Strength Coach"
-                name="Alex Carter"
-                description="Focused on strength development, technique, and progressive training."
-              />
-            </Reveal>
-
-            <Reveal>
-              <TrainerCard
-                image="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=900&q=85"
-                role="Personal Trainer"
-                name="Ryan Wilson"
-                description="Helping members build consistency, confidence, and better training habits."
-              />
-            </Reveal>
-
-            <Reveal>
-              <TrainerCard
-                image="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=85"
-                role="Fitness Coach"
-                name="Jordan Lee"
-                description="Focused on functional training, conditioning, and overall fitness."
-              />
-            </Reveal>
+            {coaches.map((coach, index) => (
+              <Reveal key={`${coach.role}-${index}`}>
+                <TrainerCard
+                  image={coach.image}
+                  role={coach.role}
+                  name={coach.name}
+                  description={coach.description}
+                />
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -393,7 +356,7 @@ function Home() {
         <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12">
           <Reveal>
             <SectionHeading
-              eyebrow="Membership Plans"
+              eyebrow={plans.some((plan) => plan.isSample) ? "Sample Plans" : "Membership Plans"}
               title={
                 <>
                   Choose Your
@@ -407,98 +370,18 @@ function Home() {
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
-            <Reveal>
-              <MembershipCard
-                duration="3 Months"
-                price="₹3,499"
-                monthlyPrice="₹1,166"
-                onSelect={handlePlanSelect}
-                features={[
-                  "Full gym access",
-                  "Cardio equipment",
-                  "Strength equipment",
-                  "Locker access",
-                ]}
-              />
-            </Reveal>
-
-            <Reveal>
-              <MembershipCard
-                duration="6 Months"
-                price="₹5,999"
-                monthlyPrice="₹1,000"
-                popular={true}
-                onSelect={handlePlanSelect}
-                features={[
-                  "Everything in 3 Months",
-                  "Fitness assessment",
-                  "Trainer guidance",
-                  "Group training sessions",
-                ]}
-              />
-            </Reveal>
-
-            <Reveal>
-              <MembershipCard
-                duration="1 Year"
-                price="₹9,999"
-                monthlyPrice="₹833"
-                onSelect={handlePlanSelect}
-                features={[
-                  "Everything in 6 Months",
-                  "Personal training guidance",
-                  "Personalized workout plan",
-                  "Progress tracking",
-                ]}
-              />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          TESTIMONIALS
-      ========================================================== */}
-      <section className="bg-zinc-950 text-white py-20 sm:py-24">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Member Stories"
-              title={
-                <>
-                  Real People.
-                  <br />
-                  Real Progress.
-                </>
-              }
-              description="A strong community makes every workout better."
-            />
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-            <Reveal>
-              <TestimonialCard
-                name="Arjun Mehta"
-                role="Member"
-                text="The environment keeps me motivated every single day. The trainers are supportive and the equipment is excellent."
-              />
-            </Reveal>
-
-            <Reveal>
-              <TestimonialCard
-                name="Priya Sharma"
-                role="Member"
-                text="I finally became consistent with my training. The atmosphere here makes me want to show up and keep improving."
-              />
-            </Reveal>
-
-            <Reveal>
-              <TestimonialCard
-                name="Rohan Kapoor"
-                role="Member"
-                text="The coaching and community made a huge difference in my training. I feel stronger and more confident than ever."
-              />
-            </Reveal>
+            {plans.map((plan) => (
+              <Reveal key={plan.duration}>
+                <MembershipCard
+                  duration={plan.duration}
+                  price={plan.price}
+                  monthlyPrice={plan.monthlyPrice}
+                  popular={plan.popular}
+                  onSelect={handlePlanSelect}
+                  features={plan.features}
+                />
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -510,7 +393,7 @@ function Home() {
         <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12">
           <Reveal>
             <SectionHeading
-              eyebrow="Inside Phoenix"
+              eyebrow={photosAreReal ? "Inside Phoenix" : "Sample Imagery"}
               title={
                 <>
                   Train In
@@ -518,7 +401,11 @@ function Home() {
                   The Right Environment.
                 </>
               }
-              description="A space built for focused training, serious workouts, and consistent progress."
+              description={
+                photosAreReal
+                  ? "A space built for focused training, serious workouts, and consistent progress."
+                  : "Sample photography. Real photos of Phoenix Gym appear here once approved."
+              }
             />
           </Reveal>
 

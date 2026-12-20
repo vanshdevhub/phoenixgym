@@ -36,13 +36,15 @@ function MembershipCard({
             {price}
           </h3>
 
-          <p
-            className={`mt-3 text-sm ${
-              popular ? "text-black/60" : "text-gray-500"
-            }`}
-          >
-            Effective ₹{monthlyPrice} / month
-          </p>
+          {monthlyPrice && (
+            <p
+              className={`mt-3 text-sm ${
+                popular ? "text-black/60" : "text-gray-500"
+              }`}
+            >
+              Effective {monthlyPrice} / month
+            </p>
+          )}
         </div>
       </div>
 
