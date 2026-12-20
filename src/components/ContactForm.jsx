@@ -53,8 +53,8 @@ function ContactForm({ selectedPlan = "", selectedProgram = "" }) {
       </h3>
 
       <p className="mt-4 text-sm sm:text-base leading-7 text-gray-400">
-        Have a question or want to get started? Send us a message and our team
-        will get back to you.
+        Have a question or want to get started? This is a website demo. Form
+        submissions are not sent to Phoenix Gym.
       </p>
 
       {/* Selection */}

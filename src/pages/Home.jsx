@@ -473,8 +473,7 @@ function Home() {
 
             <p className="max-w-2xl mx-auto mt-6 text-sm sm:text-base md:text-lg leading-relaxed">
               Take the first step toward becoming stronger, healthier, and
-              more confident. Visit Phoenix Gym or get in touch with our team
-              today.
+              more confident. Visit Phoenix Gym to get started.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
