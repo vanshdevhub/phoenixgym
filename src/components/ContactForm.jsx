@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { concept } from "../data/gymDetails";
 
 function ContactForm({ selectedPlan = "", selectedProgram = "" }) {
   const [formData, setFormData] = useState({
@@ -81,15 +82,18 @@ function ContactForm({ selectedPlan = "", selectedProgram = "" }) {
         </div>
       )}
 
-      {/* Success */}
+      {/* Demo notice (nothing is sent: this form makes no network request) */}
       {submitted && (
-        <div className="mt-7 border border-green-500/30 bg-green-500/10 px-4 py-4">
-          <p className="text-sm font-semibold text-green-400">
-            Thanks! Your enquiry has been received.
+        <div
+          role="status"
+          className="mt-7 border border-orange-500/30 bg-orange-500/10 px-4 py-4"
+        >
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-500">
+            Demo Form
           </p>
 
-          <p className="mt-1 text-xs text-green-500/80">
-            Our team will get back to you soon.
+          <p className="mt-1 text-sm font-semibold text-white">
+            {concept.demoNotice}
           </p>
         </div>
       )}
@@ -203,7 +207,7 @@ function ContactForm({ selectedPlan = "", selectedProgram = "" }) {
 
       {/* Privacy */}
       <p className="mt-5 text-[11px] leading-relaxed text-gray-600">
-        Your information will only be used to respond to your enquiry.
+        Demo form: nothing you enter here is stored or sent.
       </p>
     </div>
   );
