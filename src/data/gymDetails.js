@@ -9,7 +9,7 @@
 export const concept = {
   label:
     "A website concept by VAGO WEB for Phoenix Gym, Rohini, shown with the gym\u2019s permission. This is not the gym\u2019s official website.",
-  shortLabel: "VAGO WEB concept \u00b7 Not Phoenix Gym\u2019s official site",
+  shortLabel: "VAGO WEB concept \u00b7 Not the gym\u2019s official site",
   exitUrl: "https://vagoweb.com/#templates",
   requestUrl: "https://vagoweb.com/template-request?template=phoenix-gym",
   demoNotice:
@@ -86,7 +86,8 @@ export const plans = [
     duration: "6 Months",
     price: "\u20b9X,XXX",
     monthlyPrice: null,
-    popular: true,
+    popular: true, // highlighted card design
+    badge: null, // e.g. "Most Popular", only if the gym confirms it
     features: [
       "Everything in 3 Months",
       "Fitness assessment",

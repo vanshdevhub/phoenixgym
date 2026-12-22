@@ -379,6 +379,7 @@ function Home() {
                   price={plan.price}
                   monthlyPrice={plan.monthlyPrice}
                   popular={plan.popular}
+                  badge={plan.badge}
                   onSelect={handlePlanSelect}
                   features={plan.features}
                 />
