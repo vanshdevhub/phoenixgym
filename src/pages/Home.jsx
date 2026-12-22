@@ -2,11 +2,18 @@ import { useState } from "react";
 import MembershipCard from "../components/MembershipCard";
 import TrainerCard from "../components/TrainerCard";
 import ProgramCard from "../components/ProgramCard";
-import TestimonialCard from "../components/TestimonialCard";
 import GalleryCard from "../components/GalleryCard";
 import ContactForm from "../components/ContactForm";
 import SectionHeading from "../components/SectionHeading";
 import Reveal from "../components/Reveal";
+import SampleTag from "../components/SampleTag";
+import {
+  gymDetails,
+  placeholders,
+  coaches,
+  plans,
+  photosAreReal,
+} from "../data/gymDetails";
 
 function Home() {
   const [selectedPlan, setSelectedPlan] = useState("");
@@ -41,7 +48,7 @@ function Home() {
       ========================================================== */}
       <section
         id="home"
-        className="relative min-h-[calc(100svh-80px)] overflow-hidden bg-black"
+        className="relative min-h-[calc(100svh-112px)] overflow-hidden bg-black"
       >
         {/* Background */}
         <div
@@ -59,7 +66,7 @@ function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black" />
 
         {/* Content */}
-        <div className="relative z-10 min-h-[calc(100svh-80px)] flex items-center">
+        <div className="relative z-10 min-h-[calc(100svh-112px)] flex items-center">
           <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 md:px-10 lg:px-12 py-16 sm:py-20">
             <Reveal>
               <div className="max-w-4xl">
@@ -280,55 +287,29 @@ function Home() {
       </section>
 
       {/* =========================================================
-          STATS
+          STATS (shown only with figures confirmed by the gym)
       ========================================================== */}
-      <section className="bg-orange-500 text-black py-14 sm:py-16">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12">
-          <Reveal>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 text-center">
-              <div>
-                <p className="text-3xl sm:text-4xl md:text-5xl font-black">
-                  1,000+
-                </p>
+      {gymDetails.stats && (
+        <section className="bg-orange-500 text-black py-14 sm:py-16">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12">
+            <Reveal>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 text-center">
+                {gymDetails.stats.map((stat) => (
+                  <div key={stat.label}>
+                    <p className="text-3xl sm:text-4xl md:text-5xl font-black">
+                      {stat.value}
+                    </p>
 
-                <p className="mt-2 uppercase text-xs sm:text-sm font-bold tracking-wide">
-                  Members
-                </p>
+                    <p className="mt-2 uppercase text-xs sm:text-sm font-bold tracking-wide">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
               </div>
-
-              <div>
-                <p className="text-3xl sm:text-4xl md:text-5xl font-black">
-                  10+
-                </p>
-
-                <p className="mt-2 uppercase text-xs sm:text-sm font-bold tracking-wide">
-                  Expert Trainers
-                </p>
-              </div>
-
-              <div>
-                <p className="text-3xl sm:text-4xl md:text-5xl font-black">
-                  5+
-                </p>
-
-                <p className="mt-2 uppercase text-xs sm:text-sm font-bold tracking-wide">
-                  Years Experience
-                </p>
-              </div>
-
-              <div>
-                <p className="text-3xl sm:text-4xl md:text-5xl font-black">
-                  24/7
-                </p>
-
-                <p className="mt-2 uppercase text-xs sm:text-sm font-bold tracking-wide">
-                  Motivation
-                </p>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* =========================================================
           TRAINERS
@@ -340,7 +321,7 @@ function Home() {
         <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12">
           <Reveal>
             <SectionHeading
-              eyebrow="Meet The Team"
+              eyebrow={coaches.some((coach) => coach.isSample) ? "Sample Team" : "Meet The Team"}
               title={
                 <>
                   Coaches Who
@@ -353,32 +334,16 @@ function Home() {
           </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-            <Reveal>
-              <TrainerCard
-                image="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=85"
-                role="Strength Coach"
-                name="Alex Carter"
-                description="Focused on strength development, technique, and progressive training."
-              />
-            </Reveal>
-
-            <Reveal>
-              <TrainerCard
-                image="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=900&q=85"
-                role="Personal Trainer"
-                name="Ryan Wilson"
-                description="Helping members build consistency, confidence, and better training habits."
-              />
-            </Reveal>
-
-            <Reveal>
-              <TrainerCard
-                image="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=85"
-                role="Fitness Coach"
-                name="Jordan Lee"
-                description="Focused on functional training, conditioning, and overall fitness."
-              />
-            </Reveal>
+            {coaches.map((coach, index) => (
+              <Reveal key={`${coach.role}-${index}`}>
+                <TrainerCard
+                  image={coach.image}
+                  role={coach.role}
+                  name={coach.name}
+                  description={coach.description}
+                />
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -393,7 +358,7 @@ function Home() {
         <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12">
           <Reveal>
             <SectionHeading
-              eyebrow="Membership Plans"
+              eyebrow={plans.some((plan) => plan.isSample) ? "Sample Plans" : "Membership Plans"}
               title={
                 <>
                   Choose Your
@@ -407,98 +372,19 @@ function Home() {
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
-            <Reveal>
-              <MembershipCard
-                duration="3 Months"
-                price="₹3,499"
-                monthlyPrice="₹1,166"
-                onSelect={handlePlanSelect}
-                features={[
-                  "Full gym access",
-                  "Cardio equipment",
-                  "Strength equipment",
-                  "Locker access",
-                ]}
-              />
-            </Reveal>
-
-            <Reveal>
-              <MembershipCard
-                duration="6 Months"
-                price="₹5,999"
-                monthlyPrice="₹1,000"
-                popular={true}
-                onSelect={handlePlanSelect}
-                features={[
-                  "Everything in 3 Months",
-                  "Fitness assessment",
-                  "Trainer guidance",
-                  "Group training sessions",
-                ]}
-              />
-            </Reveal>
-
-            <Reveal>
-              <MembershipCard
-                duration="1 Year"
-                price="₹9,999"
-                monthlyPrice="₹833"
-                onSelect={handlePlanSelect}
-                features={[
-                  "Everything in 6 Months",
-                  "Personal training guidance",
-                  "Personalized workout plan",
-                  "Progress tracking",
-                ]}
-              />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          TESTIMONIALS
-      ========================================================== */}
-      <section className="bg-zinc-950 text-white py-20 sm:py-24">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Member Stories"
-              title={
-                <>
-                  Real People.
-                  <br />
-                  Real Progress.
-                </>
-              }
-              description="A strong community makes every workout better."
-            />
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-            <Reveal>
-              <TestimonialCard
-                name="Arjun Mehta"
-                role="Member"
-                text="The environment keeps me motivated every single day. The trainers are supportive and the equipment is excellent."
-              />
-            </Reveal>
-
-            <Reveal>
-              <TestimonialCard
-                name="Priya Sharma"
-                role="Member"
-                text="I finally became consistent with my training. The atmosphere here makes me want to show up and keep improving."
-              />
-            </Reveal>
-
-            <Reveal>
-              <TestimonialCard
-                name="Rohan Kapoor"
-                role="Member"
-                text="The coaching and community made a huge difference in my training. I feel stronger and more confident than ever."
-              />
-            </Reveal>
+            {plans.map((plan) => (
+              <Reveal key={plan.duration}>
+                <MembershipCard
+                  duration={plan.duration}
+                  price={plan.price}
+                  monthlyPrice={plan.monthlyPrice}
+                  popular={plan.popular}
+                  badge={plan.badge}
+                  onSelect={handlePlanSelect}
+                  features={plan.features}
+                />
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -506,11 +392,11 @@ function Home() {
       {/* =========================================================
           GALLERY
       ========================================================== */}
-      <section className="bg-black text-white py-20 sm:py-24">
+      <section className="bg-zinc-950 text-white py-20 sm:py-24">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12">
           <Reveal>
             <SectionHeading
-              eyebrow="Inside Phoenix"
+              eyebrow={photosAreReal ? "Inside Phoenix" : "Sample Imagery"}
               title={
                 <>
                   Train In
@@ -518,7 +404,11 @@ function Home() {
                   The Right Environment.
                 </>
               }
-              description="A space built for focused training, serious workouts, and consistent progress."
+              description={
+                photosAreReal
+                  ? "A space built for focused training, serious workouts, and consistent progress."
+                  : "Sample photography. Real photos of Phoenix Gym appear here once approved."
+              }
             />
           </Reveal>
 
@@ -584,8 +474,7 @@ function Home() {
 
             <p className="max-w-2xl mx-auto mt-6 text-sm sm:text-base md:text-lg leading-relaxed">
               Take the first step toward becoming stronger, healthier, and
-              more confident. Visit Phoenix Gym or get in touch with our team
-              today.
+              more confident. Visit Phoenix Gym to get started.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
@@ -640,18 +529,21 @@ function Home() {
                     </p>
 
                     <p className="mt-2 text-gray-300">
-                      123 Fitness Street, Rohini, Delhi
+                      {gymDetails.address ?? placeholders.address}
+                      {!gymDetails.address && <SampleTag />}
                     </p>
 
-                    <a
-                      href="https://www.google.com/maps/search/?api=1&query=Phoenix+Gym+Rohini+Delhi"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 mt-3 text-sm font-semibold text-orange-500 hover:text-orange-400 transition-colors"
-                    >
-                      Get Directions
-                      <span>↗</span>
-                    </a>
+                    {gymDetails.mapsUrl && (
+                      <a
+                        href={gymDetails.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 mt-3 text-sm font-semibold text-orange-500 hover:text-orange-400 transition-colors"
+                      >
+                        Get Directions
+                        <span>↗</span>
+                      </a>
+                    )}
                   </div>
 
                   {/* Phone */}
@@ -660,12 +552,19 @@ function Home() {
                       Phone
                     </p>
 
-                    <a
-                      href="tel:+919876543210"
-                      className="inline-block mt-2 text-gray-300 hover:text-orange-500 transition-colors"
-                    >
-                      +91 98765 43210
-                    </a>
+                    {gymDetails.phone ? (
+                      <a
+                        href={`tel:${gymDetails.phone.replace(/\s/g, "")}`}
+                        className="inline-block mt-2 text-gray-300 hover:text-orange-500 transition-colors"
+                      >
+                        {gymDetails.phone}
+                      </a>
+                    ) : (
+                      <p className="mt-2 text-gray-300">
+                        {placeholders.phone}
+                        <SampleTag />
+                      </p>
+                    )}
                   </div>
 
                   {/* Instagram */}
@@ -674,15 +573,23 @@ function Home() {
                       Instagram
                     </p>
 
-                    <a
-                      href="https://www.instagram.com/phoenixgymrohini/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 mt-2 text-gray-300 hover:text-orange-500 transition-colors"
-                    >
-                      <span className="text-lg">◎</span>
-                      @phoenixgymrohini
-                    </a>
+                    {gymDetails.instagramUrl ? (
+                      <a
+                        href={gymDetails.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 mt-2 text-gray-300 hover:text-orange-500 transition-colors"
+                      >
+                        <span className="text-lg">◎</span>
+                        {gymDetails.instagramHandle}
+                      </a>
+                    ) : (
+                      <p className="inline-flex items-center gap-2 mt-2 text-gray-300">
+                        <span className="text-lg">◎</span>
+                        {placeholders.instagram}
+                        <SampleTag />
+                      </p>
+                    )}
                   </div>
 
                   {/* Opening Hours */}
@@ -692,42 +599,53 @@ function Home() {
                     </p>
 
                     <p className="mt-2 text-gray-300">
-                      Monday – Sunday
+                      {gymDetails.hours?.days ?? placeholders.hoursDays}
+                      {!gymDetails.hours && <SampleTag />}
                     </p>
 
-                    <p className="text-gray-500 mt-1">
-                      6:00 AM – 10:00 PM
-                    </p>
+                    {gymDetails.hours?.time && (
+                      <p className="text-gray-500 mt-1">
+                        {gymDetails.hours.time}
+                      </p>
+                    )}
                   </div>
                 </div>
 
-                {/* Quick Actions */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-10">
-                  <a
-                    href="tel:+919876543210"
-                    className="flex items-center justify-center border border-white/10 px-4 py-4 text-xs font-bold uppercase tracking-wide text-gray-300 hover:border-orange-500 hover:text-orange-500 transition-all duration-300"
-                  >
-                    Call Gym
-                  </a>
+                {/* Quick Actions (shown only for confirmed details) */}
+                {(gymDetails.phone || gymDetails.instagramUrl || gymDetails.mapsUrl) && (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-10">
+                    {gymDetails.phone && (
+                      <a
+                        href={`tel:${gymDetails.phone.replace(/\s/g, "")}`}
+                        className="flex items-center justify-center border border-white/10 px-4 py-4 text-xs font-bold uppercase tracking-wide text-gray-300 hover:border-orange-500 hover:text-orange-500 transition-all duration-300"
+                      >
+                        Call Gym
+                      </a>
+                    )}
 
-                  <a
-                    href="https://www.instagram.com/phoenixgymrohini/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center border border-white/10 px-4 py-4 text-xs font-bold uppercase tracking-wide text-gray-300 hover:border-orange-500 hover:text-orange-500 transition-all duration-300"
-                  >
-                    Instagram
-                  </a>
+                    {gymDetails.instagramUrl && (
+                      <a
+                        href={gymDetails.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center border border-white/10 px-4 py-4 text-xs font-bold uppercase tracking-wide text-gray-300 hover:border-orange-500 hover:text-orange-500 transition-all duration-300"
+                      >
+                        Instagram
+                      </a>
+                    )}
 
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&query=Phoenix+Gym+Rohini+Delhi"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center bg-orange-500 px-4 py-4 text-xs font-bold uppercase tracking-wide text-white hover:bg-orange-600 transition-all duration-300"
-                  >
-                    Directions
-                  </a>
-                </div>
+                    {gymDetails.mapsUrl && (
+                      <a
+                        href={gymDetails.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center bg-orange-500 px-4 py-4 text-xs font-bold uppercase tracking-wide text-white hover:bg-orange-600 transition-all duration-300"
+                      >
+                        Directions
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Contact Form */}

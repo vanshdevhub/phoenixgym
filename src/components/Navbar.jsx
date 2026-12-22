@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import ConceptBar from "./ConceptBar";
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -18,6 +19,8 @@ function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-black/90 backdrop-blur-xl">
+      <ConceptBar />
+
       <nav className="max-w-7xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12">
         <div className="h-20 flex items-center justify-between">
 

@@ -4,6 +4,7 @@ function MembershipCard({
   monthlyPrice,
   features,
   popular = false,
+  badge = null,
   onSelect,
 }) {
   return (
@@ -14,10 +15,10 @@ function MembershipCard({
           : "bg-zinc-950 border border-white/10 text-white hover:border-orange-500/60 hover:-translate-y-2"
       }`}
     >
-      {/* Popular Badge */}
-      {popular && (
+      {/* Badge (shown only with a confirmed label, e.g. "Most Popular") */}
+      {popular && badge && (
         <div className="absolute top-5 right-5 bg-black text-white px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em]">
-          Most Popular
+          {badge}
         </div>
       )}
 
@@ -36,13 +37,15 @@ function MembershipCard({
             {price}
           </h3>
 
-          <p
-            className={`mt-3 text-sm ${
-              popular ? "text-black/60" : "text-gray-500"
-            }`}
-          >
-            Effective ₹{monthlyPrice} / month
-          </p>
+          {monthlyPrice && (
+            <p
+              className={`mt-3 text-sm ${
+                popular ? "text-black/60" : "text-gray-500"
+              }`}
+            >
+              Effective {monthlyPrice} / month
+            </p>
+          )}
         </div>
       </div>
 
