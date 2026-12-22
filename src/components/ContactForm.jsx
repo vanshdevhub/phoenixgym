@@ -22,7 +22,7 @@ function ContactForm({ selectedPlan = "", selectedProgram = "" }) {
 
     noticeRef.current.scrollIntoView({
       block: "nearest",
-      behavior: reduceMotion ? "auto" : "smooth",
+      behavior: reduceMotion ? "instant" : "smooth",
     });
   }, [submitted]);
 
